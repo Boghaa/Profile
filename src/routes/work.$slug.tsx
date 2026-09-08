@@ -103,7 +103,7 @@ function CaseStudy() {
             </div>
             <div>
               <div className="label-mono">{t.caseStudy.number}</div>
-              <div className="mt-2 text-foreground/90 font-mono">{p.number} / 07</div>
+              <div className="mt-2 text-foreground/90 font-mono">{p.number} / {String(projects.length).padStart(2, "0")}</div>
             </div>
           </div>
         </div>

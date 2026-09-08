@@ -13,7 +13,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Backend Architect and Senior Backend Engineer. Approximately 16 production systems across ERP, CRM, logistics, tourism, hotel booking, POS, healthcare, HR, WhatsApp automation, real-time chat, meetings and multi-tenant SaaS.",
+          "Backend Architect and Senior Backend Engineer. 18+ production systems across ERP, CRM, auctions, logistics, tourism, hotel booking, POS, healthcare, HR, WhatsApp automation, real-time applications and multi-tenant SaaS.",
       },
       { property: "og:title", content: "About — Mostafa Ghazalah" },
       {

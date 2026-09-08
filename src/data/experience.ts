@@ -7,6 +7,22 @@ export type Role = {
 
 export const experience: Role[] = [
   {
+    company: "Awaid",
+    title: "Senior Backend & Odoo Developer — Remote / Part Time",
+    period: "2026/07 — Present",
+    themes: [
+      "Odoo 18 Enterprise",
+      "Odoo.sh",
+      "Backend architecture",
+      "REST APIs",
+      "JWT · RBAC",
+      "Auction operations",
+      "Multi-company security",
+      "Realtime · OpenAPI",
+      "Production troubleshooting",
+    ],
+  },
+  {
     company: "BraceDev",
     title: "Technical Lead · Senior Odoo Developer & System Administrator",
     period: "2024 — Present",

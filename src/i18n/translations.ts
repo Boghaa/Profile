@@ -31,10 +31,10 @@ export const dictionary = {
       portraitCaption: "Backend Architect · Since 2020",
     },
     proof: [
-      "16+ Production Projects",
+      "18+ Production Projects",
       "API-First Systems",
       "Multi-Tenant SaaS",
-      "Odoo 14–18",
+      "Odoo 14–19",
       "Linux Production",
     ],
     home: {
@@ -46,7 +46,7 @@ export const dictionary = {
       featuredEyebrow: "Featured work",
       featuredTitle: "Selected production systems.",
       featuredBody:
-        "Case studies from platforms shipped across travel, communication, HR, healthcare SaaS, retail and B2B services.",
+        "Case studies from platforms shipped across auctions, travel, communication, healthcare, HR, SaaS, retail and B2B services.",
       allProjects: "All projects →",
       archEyebrow: "Architecture spotlight",
       archTitle: "Authentication is not tenant context.",
@@ -97,7 +97,7 @@ export const dictionary = {
       eyebrow: "About",
       title: "Engineering systems around real business operations.",
       body:
-        "Approximately 16 production systems across ERP, CRM, logistics, tourism, hotel booking, POS, healthcare, HR, WhatsApp automation, real-time chat, meetings and multi-tenant SaaS.",
+        "18+ production systems across ERP, CRM, auctions, logistics, tourism, hotel booking, POS, healthcare, HR, WhatsApp automation, real-time applications and multi-tenant SaaS.",
       p1: "I build backend systems around real business operations. My work often starts with complex workflows — finance, booking, logistics, HR, communication, healthcare or SaaS — and turns them into structured domain models, secure APIs, frontend integrations and production infrastructure.",
       p2: "I have used Odoo deeply across multiple versions, but my approach is not limited to traditional ERP customization. I use it as an extensible backend platform for API-driven applications, multi-tenant architectures, automation systems and custom operational platforms.",
       p3: "I have worked with remote teams and cross-functional engineering environments, collaborating with frontend developers, mobile developers, technical teams and stakeholders across different markets. I prefer remote-first environments where ownership, documentation, communication and engineering quality matter.",
@@ -141,7 +141,7 @@ export const dictionary = {
       eyebrow: "Work",
       title: "Production systems across complex business domains.",
       body:
-        "My work spans backend systems for SaaS, communication, tourism, healthcare, HR, logistics, retail, CRM, booking and financial operations.",
+        "My work spans backend systems for auctions, SaaS, communication, tourism, healthcare, HR, logistics, retail, CRM, booking and financial operations.",
       featuredLabel: "Featured case studies",
       additionalEyebrow: "Selected production systems",
       additionalTitle: "Additional platforms shipped in production.",
@@ -209,10 +209,10 @@ export const dictionary = {
       portraitCaption: "Backend Architect · منذ 2020",
     },
     proof: [
-      "أكثر من 16 مشروع Production",
+      "أكثر من 18 مشروع Production",
       "أنظمة API-First",
       "Multi-Tenant SaaS",
-      "Odoo 14–18",
+      "Odoo 14–19",
       "Linux Production",
     ],
     home: {
@@ -275,7 +275,7 @@ export const dictionary = {
       eyebrow: "نبذة",
       title: "هندسة أنظمة حول عمليات أعمال حقيقية.",
       body:
-        "حوالي 16 نظام Production عبر ERP وCRM ولوجستيات وسياحة وحجز فنادق وPOS ورعاية صحية وموارد بشرية وأتمتة WhatsApp ومحادثات وقت حقيقي واجتماعات وSaaS متعدد المستأجرين.",
+        "أكثر من 18 نظام Production عبر ERP وCRM والمزادات واللوجستيات والسياحة وحجز الفنادق وPOS والرعاية الصحية والموارد البشرية وأتمتة WhatsApp والتطبيقات اللحظية وSaaS متعدد المستأجرين.",
       p1: "أبني أنظمة Backend حول عمليات أعمال حقيقية. يبدأ عملي غالباً من سير عمل معقد — مالية، حجوزات، لوجستيات، موارد بشرية، تواصل، رعاية صحية أو SaaS — ثم أحوّله إلى نماذج دومين منظّمة، وواجهات API آمنة، وتكاملات Frontend، وبنية تشغيلية للإنتاج.",
       p2: "استخدمت Odoo بعمق عبر عدة إصدارات، لكن منهجي لا يقتصر على تخصيص ERP التقليدي. أعتمده كمنصة Backend قابلة للتوسّع لبناء تطبيقات API-Driven، وأنظمة متعددة المستأجرين، وحلول أتمتة، ومنصات تشغيلية مخصصة.",
       p3: "عملت ضمن فرق عن بُعد وبيئات هندسية متعددة التخصصات، وتعاونت مع مطوري Frontend وMobile وفرق تقنية وأصحاب مصلحة في أسواق مختلفة. أفضّل بيئات العمل Remote-First التي تعتمد على تحمل المسؤولية، والتوثيق الجيد، والتواصل الواضح، وجودة التنفيذ الهندسي.",

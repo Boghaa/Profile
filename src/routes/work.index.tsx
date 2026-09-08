@@ -14,7 +14,7 @@ export const Route = createFileRoute("/work/")({
       {
         name: "description",
         content:
-          "Production systems across SaaS, real-time collaboration, tourism, healthcare, HR, logistics, retail, CRM, booking and financial operations.",
+          "Production systems across auctions, SaaS, real-time collaboration, tourism, healthcare, HR, logistics, retail, CRM, booking and financial operations.",
       },
       { property: "og:title", content: "Work — Mostafa Ghazalah" },
       {

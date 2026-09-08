@@ -39,7 +39,7 @@ export const capabilities: Capability[] = [
 export const capabilityGroups = [
   {
     title: "Backend Engineering",
-    items: ["Python", "Odoo 14–18", "REST APIs", "JWT", "Domain Modeling", "Business Logic", "API Integration"],
+    items: ["Python", "Odoo 14–19", "REST APIs", "JWT", "Domain Modeling", "Business Logic", "API Integration"],
   },
   {
     title: "Data Systems",
@@ -47,11 +47,11 @@ export const capabilityGroups = [
   },
   {
     title: "Infrastructure",
-    items: ["Linux", "Ubuntu", "Nginx", "Proxmox", "VMware", "Backups", "Firewall", "Fail2ban", "Log Analysis"],
+    items: ["Linux", "Ubuntu", "Nginx", "Odoo.sh", "Proxmox", "VMware", "Backups", "Firewall", "Fail2ban", "Log Analysis"],
   },
   {
     title: "Integration",
-    items: ["React", "Next.js", "Mobile Backend APIs", "WhatsApp APIs", "LiveKit", "WebSockets", "Supplier APIs", "Shopify"],
+    items: ["React", "Next.js", "Mobile Backend APIs", "WhatsApp APIs", "LiveKit", "WebSockets", "Cloudflare R2", "Firebase FCM", "OpenAPI", "Supplier APIs", "Shopify"],
   },
   {
     title: "Security",
