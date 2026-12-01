@@ -1,3 +1,4 @@
+import { pageSEO } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { SectionHeader } from "@/components/site/SectionHeader";
@@ -6,22 +7,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { FadeUp } from "@/components/motion/Motion";
 
 export const Route = createFileRoute("/architecture")({
-  head: () => ({
-    meta: [
-      { title: "Architecture — Mostafa Ghazalah" },
-      {
-        name: "description",
-        content:
-          "Architecture principles, multi-tenant data isolation, real-time systems, integration layers, production infrastructure and security & reliability.",
-      },
-      { property: "og:title", content: "Architecture Beyond Frameworks" },
-      {
-        property: "og:description",
-        content:
-          "Authentication boundaries, tenant-aware data access, domain models, API contracts, transaction lifecycles, integration layers and production infrastructure.",
-      },
-    ],
-  }),
+  head: () => pageSEO("/architecture", "Software Architecture | Mostafa Ghazalah", "API-first architecture, multi-tenant isolation, secure authentication, real-time systems, integrations and production infrastructure."),
   component: ArchitecturePage,
 });
 

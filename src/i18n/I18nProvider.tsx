@@ -1,3 +1,4 @@
+import { useRouterState, useNavigate } from "@tanstack/react-router";
 import {
   createContext,
   useCallback,
@@ -29,11 +30,15 @@ function initialLang(): Lang {
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const navigate = useNavigate();
+  const homeLang = pathname === "/ar" || pathname === "/ar/" ? "ar" : pathname === "/" ? "en" : null;
+  const [savedLang, setLangState] = useState<Lang>(homeLang ?? "en");
+  const lang = homeLang ?? savedLang;
 
   useEffect(() => {
-    setLangState(initialLang());
-  }, []);
+    setLangState(homeLang ?? initialLang());
+  }, [homeLang]);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -45,11 +50,11 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     } catch {}
   }, [lang]);
 
-  const setLang = useCallback((l: Lang) => setLangState(l), []);
-  const toggle = useCallback(
-    () => setLangState((l) => (l === "en" ? "ar" : "en")),
-    [],
-  );
+  const setLang = useCallback((l: Lang) => {
+    setLangState(l);
+    if (homeLang) void navigate({ to: l === "ar" ? "/ar" : "/" });
+  }, [homeLang, navigate]);
+  const toggle = useCallback(() => setLang(lang === "en" ? "ar" : "en"), [lang, setLang]);
 
   const value = useMemo<Ctx>(
     () => ({

@@ -3,12 +3,13 @@ import { contact, nav } from "@/data/navigation";
 import { useI18n } from "@/i18n/I18nProvider";
 
 export function Footer() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   return (
     <footer className="border-t rule mt-24 transition-colors">
       <div className="container-x py-14 grid gap-10 md:grid-cols-3">
         <div>
           <div className="text-lg font-semibold tracking-tight">{t.footer.title}</div>
+          <div className="text-sm text-muted-foreground" lang={lang === "ar" ? "en" : "ar"}>{lang === "ar" ? "Mostafa Ghazalah" : "مصطفى غزالة"}</div>
           <div className="label-mono mt-1">{t.footer.role}</div>
           <p className="mt-4 text-sm text-muted-foreground max-w-sm">
             {t.footer.body}
@@ -20,7 +21,7 @@ export function Footer() {
           <ul className="mt-3 space-y-2 text-sm">
             {nav.map((n) => (
               <li key={n.to}>
-                <Link to={n.to} className="hover:text-foreground text-muted-foreground">
+                <Link to={n.to === "/" && lang === "ar" ? "/ar" : n.to} className="hover:text-foreground text-muted-foreground">
                   {t.nav[n.key]}
                 </Link>
               </li>

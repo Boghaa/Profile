@@ -4,17 +4,17 @@ import { useI18n } from "@/i18n/I18nProvider";
 export function ContactCTA() {
   const { t } = useI18n();
   return (
-    <section id="contact" className="border-t rule bg-[color:var(--ink)] text-[color:var(--paper)] mt-24">
+    <section id="contact" className="border-t rule bg-[color:var(--stage)] text-[color:var(--stage-fg)] mt-24">
       <div className="container-x py-24 md:py-32">
-        <div className="label-mono !text-white/60">{t.contact.eyebrow}</div>
+        <div className="label-mono !text-[color:var(--stage-muted)]">{t.contact.eyebrow}</div>
         <h2 className="mt-4 text-3xl md:text-6xl font-semibold tracking-tight leading-[1.02] max-w-4xl">
           {t.contact.title}
         </h2>
-        <p className="mt-6 text-base md:text-lg text-white/70 max-w-2xl">{t.contact.body}</p>
+        <p className="mt-6 text-base md:text-lg text-[color:var(--stage-muted)] max-w-2xl">{t.contact.body}</p>
         <div className="mt-10 flex flex-wrap gap-3">
           <a
             href={contact.emailHref}
-            className="rounded-full bg-[color:var(--paper)] text-[color:var(--ink)] px-5 py-3 text-sm font-medium hover:bg-white/90 transition"
+            className="rounded-full bg-[color:var(--stage-fg)] text-[color:var(--stage)] px-5 py-3 text-sm font-medium hover:opacity-90 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--stage-fg)]"
           >
             {t.contact.email} — <span dir="ltr">{contact.email}</span>
           </a>
@@ -22,7 +22,7 @@ export function ContactCTA() {
             href={contact.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-white/25 px-5 py-3 text-sm font-medium hover:border-white/60 transition"
+            className="rounded-full border border-[color:var(--stage-muted)] px-5 py-3 text-sm font-medium hover:border-[color:var(--stage-fg)] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--stage-fg)]"
           >
             {t.contact.linkedin}
           </a>
@@ -30,7 +30,7 @@ export function ContactCTA() {
             href={contact.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-white/25 px-5 py-3 text-sm font-medium hover:border-white/60 transition"
+            className="rounded-full border border-[color:var(--stage-muted)] px-5 py-3 text-sm font-medium hover:border-[color:var(--stage-fg)] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--stage-fg)]"
           >
             {t.contact.github}
           </a>
@@ -38,7 +38,7 @@ export function ContactCTA() {
             href={contact.phoneHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-white/25 px-5 py-3 text-sm font-medium hover:border-white/60 transition"
+            className="rounded-full border border-[color:var(--stage-muted)] px-5 py-3 text-sm font-medium hover:border-[color:var(--stage-fg)] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--stage-fg)]"
             dir="ltr"
           >
             {t.contact.phone} — <span dir="ltr">{contact.phone}</span>

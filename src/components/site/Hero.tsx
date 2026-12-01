@@ -45,7 +45,8 @@ export function Hero() {
             </span>
             <span className="text-xs font-medium tracking-wide">{t.hero.availability}</span>
           </motion.div>
-          <motion.p {...seq(1)} className="mt-6 font-mono text-xs md:text-sm tracking-[0.18em] uppercase text-[color:var(--stage-muted)]">
+          <p className="mt-5 text-lg font-semibold">{ar ? "مصطفى غزالة" : "Mostafa Ghazalah"} <span className="text-sm font-normal text-[color:var(--stage-muted)]" lang={ar ? "en" : "ar"}> · {ar ? "Mostafa Ghazalah" : "مصطفى غزالة"}</span></p>
+          <motion.p {...seq(1)} className="mt-2 font-mono text-xs md:text-sm tracking-[0.18em] uppercase text-[color:var(--stage-muted)]">
             {ar ? "مهندس برمجيات Full-Stack أول · مستشار برمجيات" : "Senior Full-Stack Software Engineer · Software Consultant"}
           </motion.p>
           <motion.h1 {...seq(2)} className="mt-4 text-[2.5rem] leading-[1.02] md:text-7xl font-semibold tracking-tight">

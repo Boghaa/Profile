@@ -1,3 +1,4 @@
+import { pageSEO } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -9,22 +10,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { StaggerContainer, StaggerItem } from "@/components/motion/Motion";
 
 export const Route = createFileRoute("/work/")({
-  head: () => ({
-    meta: [
-      { title: "Work — Mostafa Ghazalah" },
-      {
-        name: "description",
-        content:
-          "Production systems across SaaS, real-time collaboration, tourism, healthcare, HR, logistics, retail, CRM, booking and financial operations.",
-      },
-      { property: "og:title", content: "Work — Mostafa Ghazalah" },
-      {
-        property: "og:description",
-        content:
-          "Case studies and selected production systems in backend architecture and platform engineering.",
-      },
-    ],
-  }),
+  head: () => pageSEO("/work", "Engineering Case Studies | Mostafa Ghazalah", "Explore enterprise systems, AI agents, real-time apps, healthcare, travel, SaaS and software engineering case studies by Mostafa Ghazalah."),
   component: WorkPage,
 });
 

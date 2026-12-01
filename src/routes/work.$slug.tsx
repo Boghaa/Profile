@@ -1,3 +1,4 @@
+import { pageSEO } from "@/lib/seo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { ArchitectureDiagram } from "@/components/site/ArchitectureDiagram";
@@ -18,16 +19,7 @@ export const Route = createFileRoute("/work/$slug")({
   head: ({ loaderData }) => {
     const p = loaderData?.project;
     if (!p) return {};
-    return {
-      meta: [
-        { title: `${p.title} — Mostafa Ghazalah` },
-        { name: "description", content: p.summary },
-        { property: "og:title", content: `${p.title} · Case Study` },
-        { property: "og:description", content: p.summary },
-        ...(p.cover ? [{ property: "og:image", content: p.cover }] : []),
-        ...(p.cover ? [{ name: "twitter:image", content: p.cover }] : []),
-      ],
-    };
+    return pageSEO(`/work/${p.slug}`, `${p.title} | Mostafa Ghazalah`, p.summary, { image: p.cover });
   },
   notFoundComponent: () => (
     <SiteLayout>

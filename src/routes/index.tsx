@@ -1,3 +1,4 @@
+import { homeSEO } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Hero } from "@/components/site/Hero";
@@ -18,20 +19,11 @@ import { SoftSkillsRnD, Consulting } from "@/components/site/HumanSections";
 import { StaggerContainer, StaggerItem, FadeUp } from "@/components/motion/Motion";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Mostafa Ghazalah — Senior Full-Stack Software Engineer & Software Consultant" },
-      { name: "description", content: "I turn complex ideas into intelligent, connected digital systems: full-stack platforms, AI workflows, real-time apps and enterprise systems." },
-      { property: "og:title", content: "Mostafa Ghazalah — Full-Stack Engineer & Consultant" },
-      { property: "og:description", content: "Full-stack platforms, AI-powered workflows, real-time applications and reliable software systems." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => homeSEO("en"),
   component: Index,
 });
 
-function Index() {
+export function Index() {
   const { t } = useI18n();
   const featured = ["sama", "braces", "awaid", "suits", "hr-platform", "yar"].flatMap((s) => projects.filter((p) => p.slug === s));
   return (

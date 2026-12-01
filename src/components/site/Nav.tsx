@@ -17,10 +17,10 @@ export function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b rule bg-[color:var(--paper)]/85 backdrop-blur transition-colors">
       <div className="container-x flex h-16 items-center justify-between">
-        <Link to="/" className="flex items-center gap-2.5" aria-label="Mostafa Ghazalah — Home">
+        <Link to={lang === "ar" ? "/ar" : "/"} className="flex items-center gap-2.5" aria-label="Mostafa Ghazalah — Home">
           <MGMark size={30} />
           <span className="text-[15px] font-semibold tracking-tight text-foreground">
-            Mostafa Ghazalah
+            {lang === "ar" ? "مصطفى غزالة" : "Mostafa Ghazalah"}
           </span>
           <span className="label-mono hidden lg:inline">{t.nav.role}</span>
         </Link>
@@ -28,7 +28,7 @@ export function Nav() {
           {nav.map((n) => (
             <Link
               key={n.to}
-              to={n.to}
+              to={n.to === "/" && lang === "ar" ? "/ar" : n.to}
               className="text-sm text-muted-foreground hover:text-foreground transition-colors data-[status=active]:text-foreground"
               activeProps={{ "data-status": "active" } as never}
             >
@@ -66,7 +66,7 @@ export function Nav() {
         <div className="md:hidden border-t rule">
           <div className="container-x py-4 flex flex-col gap-3">
             {nav.map((n) => (
-              <Link key={n.to} to={n.to} className="text-base text-foreground py-1">
+              <Link key={n.to} to={n.to === "/" && lang === "ar" ? "/ar" : n.to} className="text-base text-foreground py-1">
                 {t.nav[n.key]}
               </Link>
             ))}

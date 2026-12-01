@@ -1,3 +1,4 @@
+import { pageSEO } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { SectionHeader } from "@/components/site/SectionHeader";
@@ -7,23 +8,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { StaggerContainer, StaggerItem, FadeUp } from "@/components/motion/Motion";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About — Mostafa Ghazalah" },
-      {
-        name: "description",
-        content:
-          "Backend Architect and Senior Backend Engineer. Approximately 16 production systems across ERP, CRM, logistics, tourism, hotel booking, POS, healthcare, HR, WhatsApp automation, real-time chat, meetings and multi-tenant SaaS.",
-      },
-      { property: "og:title", content: "About — Mostafa Ghazalah" },
-      {
-        property: "og:description",
-        content: "Engineering systems around real business operations.",
-      },
-      { property: "og:image", content: "/profile/portrait.jpg" },
-      { name: "twitter:image", content: "/profile/portrait.jpg" },
-    ],
-  }),
+  head: () => pageSEO("/about", "About Mostafa Ghazalah | مصطفى غزالة", "Professional experience and software consulting: full-stack engineering, Odoo, AI integrations, enterprise applications and infrastructure."),
   component: AboutPage,
 });
 

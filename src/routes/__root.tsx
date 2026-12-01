@@ -1,9 +1,11 @@
+import { profileSchema } from "@/lib/seo";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -112,10 +114,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const lang = path === "/ar" || path === "/ar/" ? "ar" : "en";
+  const isProfile = path === "/" || path === "/ar" || path === "/ar/";
   return (
-    <html lang="en">
+    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} suppressHydrationWarning>
       <head>
         <HeadContent />
+        {isProfile && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileSchema(lang)).replace(/</g, "\\u003c") }} />}
       </head>
       <body>
         {children}
