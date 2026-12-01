@@ -39,9 +39,6 @@ export function MGGuide() {
   const [input, setInput] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
-  const [bubble, setBubble] = useState<string | null>(null);
-  const [spot, setSpot] = useState<{ edge: "top" | "left" | "right"; pos: number }>({ edge: "left", pos: 50 });
-  const [chatty, setChatty] = useState(false);
   const [talking, setTalking] = useState(false);
   const { location } = useRouterState();
   const routeSlug = location.pathname.startsWith("/work/") ? location.pathname.split("/")[2] : undefined;
@@ -64,28 +61,6 @@ export function MGGuide() {
     return () => window.removeEventListener("keydown", k);
   }, [open]);
 
-  // Mascot speech bubble: off for reduced motion, stoppable with its close button.
-  useEffect(() => {
-    setChatty(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
-  useEffect(() => {
-    if (!chatty || open) return;
-    let i = Math.floor(Math.random() * jokes.en.length);
-    const show = () => {
-      const edges = ["top", "left", "right"] as const;
-      setSpot({ edge: edges[Math.floor(Math.random() * 3)], pos: 25 + Math.random() * 45 });
-      setBubble(jokes[lang][i % jokes[lang].length]);
-      i++;
-      setTimeout(() => setBubble(null), 6000);
-    };
-    const first = setTimeout(show, 4000);
-    const id = setInterval(show, 20000);
-    return () => {
-      clearTimeout(first);
-      clearInterval(id);
-      setBubble(null);
-    };
-  }, [chatty, open, lang]);
   const talk = () => {
     setTalking(true);
     setTimeout(() => setTalking(false), 1200);
@@ -129,38 +104,6 @@ export function MGGuide() {
 
   return (
     <>
-      {/* Robot that pops in from a random screen edge with a joke */}
-      <AnimatePresence>
-        {bubble && !open && (
-          <motion.div
-            key={bubble}
-            initial={spot.edge === "top" ? { y: -400 } : { x: spot.edge === "left" ? "-110%" : "110%" }}
-            animate={{ x: 0, y: 0 }}
-            exit={spot.edge === "top" ? { y: -400 } : { x: spot.edge === "left" ? "-110%" : "110%" }}
-            transition={{ type: "spring", stiffness: 260, damping: 18 }}
-            className={`fixed z-[65] flex items-start gap-2 ${spot.edge === "top" ? "top-16 flex-col items-center" : spot.edge === "left" ? "left-0" : "right-0 flex-row-reverse"}`}
-            style={spot.edge === "top" ? { left: `${spot.pos}%` } : { top: `${spot.pos}%` }}
-          >
-            <button
-              type="button"
-              onClick={() => { setOpen(true); talk(); }}
-              aria-label={ar ? "افتح MG Guide" : "Open MG Guide"}
-              className={spot.edge === "left" ? "-ms-3 rotate-[12deg]" : spot.edge === "right" ? "-me-3 -rotate-[12deg]" : ""}
-            >
-              <MGBot size={84} full wave talking />
-            </button>
-            <div role="status" className="relative mt-3 max-w-[220px] rounded-2xl border rule bg-[color:var(--paper)] px-3 py-2 pe-7 text-xs leading-relaxed shadow-lg">
-              {bubble}
-              <button
-                type="button"
-                onClick={() => { setChatty(false); setBubble(null); }}
-                aria-label={ar ? "إيقاف رسائل البوت" : "Stop bot messages"}
-                className="absolute top-1 end-1 h-5 w-5 rounded-full text-[10px] text-muted-foreground hover:text-foreground"
-              >✕</button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
       <div className="fixed bottom-4 end-4 z-[70] flex flex-col items-end gap-2">
         <motion.button
           onClick={() => { setOpen((v) => !v); talk(); }}
