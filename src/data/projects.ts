@@ -32,229 +32,107 @@ export type Project = {
   architecture: ArchitectureDiagram[];
   techStack: string[];
   takeaways: string[];
+  /** Evidence-qualified maturity label. */
+  status: ProjectStatus;
+  /** Work-page filter labels (multiple allowed). */
+  labels: WorkLabel[];
 };
+
+export type ProjectStatus = "production" | "integrated" | "tested" | "prototype" | "active" | "rnd";
+export const workLabels = [
+  "Enterprise & ERP",
+  "SaaS",
+  "Full Stack",
+  "AI & Automation",
+  "Real-Time",
+  "Mobile & Desktop",
+  "Infrastructure",
+  "Business Systems",
+  "UI/UX Prototypes",
+] as const;
+export type WorkLabel = (typeof workLabels)[number];
 
 export const projects: Project[] = [
   {
-    slug: "alraqi-auction-platform",
-    number: "01",
-    title: "Alraqi — Vehicle Auction Operations Platform",
-    subtitle: "End-to-End Auctions · Towing · Yard · Finance · Headless API",
-    titleAr: "عوائد الراقية — منصة عمليات مزادات المركبات",
-    subtitleAr: "مزادات متكاملة · سحب · إيواء · مالية · Headless API",
-    summaryAr: "منصة Backend متكاملة فوق Odoo 18 Enterprise تربط دورة المركبة من السحب والإيواء والفحص والعقود وحتى المزاد والمزايدة والتأمين والمحاسبة والتسليم، مع REST APIs وJWT/RBAC وRealtime وCMS للواجهات الخارجية.",
-    category: "Business Operations",
-    categories: ["Business Operations"],
-    role: [
-      "Backend Architecture",
-      "Odoo 18 Engineering",
-      "REST API & Security",
-      "Workflow & Integration Design",
-    ],
-    domain: "Vehicle auctions & operational workflows",
-    platform: "Odoo 18 Enterprise · Odoo.sh · REST API · Web & Mobile clients",
-    cover: "/projects/awaid/lot-details.jpeg",
-    gallery: [
-      "/projects/awaid/lot-details.jpeg",
-      "/projects/awaid/auction-bidding.jpeg",
-      "/projects/awaid/home.jpeg",
-      "/projects/awaid/live-auctions.jpeg",
-      "/projects/awaid/wishlist.jpeg",
-      "/projects/awaid/odoo-apps.png",
-      "/projects/awaid/permissions.png",
-    ],
-    summary:
-      "An end-to-end vehicle auction operations platform built on Odoo 18 Enterprise: one backend connects towing, yard intake, inspection, contracts, auctions, bidding, deposits, accounting, gate passes, delivery, external users, CMS and realtime client experiences.",
-    sections: [
-      {
-        title: "End-to-End Operational Backbone",
-        body:
-          "The platform models the full vehicle lifecycle instead of treating auctions as an isolated screen: towing and yard operations feed the same central vehicle records used by inspection, readiness, auction lots, finance, gate passes and final delivery.",
-      },
-      {
-        title: "Auction, Bidding & Deposit Controls",
-        list: [
-          "Auction and lot lifecycle with business guards",
-          "JWT-linked bidder identity and bid ownership",
-          "Per-auction, per-bidder deposit eligibility",
-          "Idempotent bid submission and minimum-increment validation",
-          "Accounting-backed payment truth instead of frontend-only statuses",
-        ],
-      },
-      {
-        title: "Towing, Yard & Delivery",
-        list: [
-          "Towing portfolios, orders, supervisor and agent workflows",
-          "Yard stays, inspection gates and pricing rules",
-          "Yard billing and financial clearance",
-          "Gate pass authorization tied to the winning lot and exact yard stay",
-        ],
-      },
-      {
-        title: "Headless REST Platform",
-        list: [
-          "Registration, login, refresh, logout and session revocation",
-          "Auction catalog, bids, wishlist, deposits, account, pickup and gate-pass APIs",
-          "Absolute media URLs with protected sensitive-media flows",
-          "Stable bilingual response envelopes for Arabic and English clients",
-        ],
-      },
-      {
-        title: "Security & Multi-Company Architecture",
-        body:
-          "Authorization is enforced in backend services and ORM access boundaries through JWT sessions, RBAC, record-level ownership, company routing and targeted cross-company security bridges rather than frontend-only visibility rules.",
-      },
-      {
-        title: "Realtime & Notifications",
-        list: [
-          "Odoo Bus / WebSocket channels for global, auction, lot and private-user events",
-          "Realtime bid, award, deposit and auction lifecycle events",
-          "Persistent notification inbox so important events survive offline periods",
-        ],
-      },
-      {
-        title: "Admin RBAC & CMS",
-        list: [
-          "External API-admin roles with permission-specific enforcement",
-          "Home, About, How It Works and Help Center content management",
-          "Publish workflows, history snapshots, media and structured help content",
-        ],
-      },
-      {
-        title: "Engineering Validation",
-        body:
-          "Changes are validated through source review, compile/XML checks, Odoo module upgrades, rollback-safe ORM tests, HTTP API tests and OpenAPI contract maintenance on Odoo.sh staging.",
-      },
-    ],
-    architecture: [
-      {
-        title: "Platform Architecture",
-        layers: [
-          ["React / Web", "Mobile Clients"],
-          ["REST API · JWT · RBAC"],
-          ["Controllers · Serializers · Business Guards"],
-          ["Auction", "Towing", "Yard", "Accounting"],
-          ["Integration & Security Layer"],
-          ["Odoo ORM · PostgreSQL"],
-          ["Odoo Bus / WebSocket"],
-        ],
-        caption: "One operational source of truth across auctions, finance and vehicle movement.",
-      },
-    ],
-    techStack: [
-      "Python",
-      "Odoo 18 Enterprise",
-      "Odoo.sh",
-      "PostgreSQL",
-      "REST API",
-      "JWT",
-      "RBAC",
-      "Odoo Bus / WebSocket",
-      "OpenAPI",
-      "Odoo Accounting",
-    ],
-    takeaways: [
-      "The strongest business platforms share one operational source of truth across finance, logistics and customer-facing APIs.",
-      "Payment proofs and UI states must never replace accounting as the source of financial truth.",
-      "Odoo can serve as a secure headless platform when API boundaries, authorization and workflow guards are treated as first-class architecture.",
-    ],
-  },
-  {
     slug: "sama",
-    number: "02",
+    status: "active",
+    labels: ["Enterprise & ERP", "Full Stack", "AI & Automation", "Mobile & Desktop"],
+    number: "01",
     title: "Sama Al Rawsha",
-    subtitle: "Travel App · Behavioral Analytics · Personalization · Realtime Platform",
+    subtitle: "Travel Platform · Smart Planning & Supplier Integration Architecture",
     titleAr: "سما الروشة",
-    subtitleAr: "تطبيق سفر · تحليلات سلوكية · تخصيص · Realtime",
-    summaryAr: "منصة سفر وتطبيق موبايل مبنيان حول Odoo 18 كـBackend مركزي، مع Tracking & Analytics وCustomer 360 وتوصيات مخصصة وCloudflare R2 وPush Notifications وRealtime وإدارة باقات كاملة عبر REST APIs.",
+    subtitleAr: "منصة سفر · معمارية تخطيط ذكي وتكامل موردين",
+    summaryAr: "منصة رقمية للسفر والسياحة مبنية حول Backend مركزي على Odoo 18 ومعمارية REST API تخدم تجارب الويب والموبايل — منظّمة عبر مجالات المحتوى والتجارة والتخصيص وتحليلات النمو وتكامل الموردين.",
     category: "Travel",
     categories: ["Travel", "Business Operations"],
-    role: ["Backend Architecture", "API Design", "Analytics", "Realtime & Media Architecture"],
+    role: ["Backend Architecture", "API Design", "Domain Modeling", "Integration Design"],
     domain: "Travel & Tourism",
-    platform: "Odoo 18 · REST API · React Dashboard · Flutter / Mobile clients",
+    platform: "Odoo 18 · REST API · React & Mobile clients",
     cover: "/projects/sama/Capture.PNG",
-    gallery: [
-      "/projects/sama/Capture.PNG",
-      "/projects/sama/2.PNG",
-      "/projects/sama/3e.PNG",
-      "/projects/sama/app/home.jpeg",
-      "/projects/sama/app/feed.jpeg",
-      "/projects/sama/app/video.jpeg",
-      "/projects/sama/app/profile.jpeg",
-    ],
+    gallery: ["/projects/sama/Capture.PNG", "/projects/sama/2.PNG", "/projects/sama/3e.PNG"],
     summary:
-      "A travel platform and mobile experience powered by an Odoo 18 backend, expanded with behavioral analytics, Customer 360, personalized recommendations, Cloudflare R2 media delivery, push notifications, realtime events and fully managed travel-package APIs.",
+      "A digital travel and tourism platform built around a centralized Odoo 18 backend and REST API architecture serving both web and mobile experiences — organized across content, commerce, personalization, growth analytics and supplier integration domains.",
     sections: [
       {
-        title: "Behavior Tracking & Analytics",
+        title: "Overview",
+        body:
+          "Sama Al Rawsha is not a simple CRUD application. The backend is organized as several business domains that together power a public travel platform and its mobile companion.",
+      },
+      {
+        title: "Travel Content Domain",
+        list: ["Destinations", "Areas", "Hotels", "Activities", "Videos"],
+      },
+      {
+        title: "Travel Commerce Domain",
         list: [
-          "Content impressions and opens",
-          "Likes, saves and shares",
-          "Video watch behavior and quick skips",
-          "Notification delivered/opened/clicked events",
-          "Dashboard-ready engagement metrics",
+          "Packages",
+          "Daily plans",
+          "Alternative hotels",
+          "Activities",
+          "Features & upgrades",
+          "Pricing",
         ],
       },
       {
-        title: "Customer 360 & User Journey",
+        title: "Personalization",
         body:
-          "Behavioral events are transformed into understandable user journeys for the administrative dashboard: recent interests, opened content, likes, saves, viewed videos and notification interactions are mapped into human-readable activity rather than raw technical event names.",
+          "Smart planning composes recommendations from preferences and travel context. The recommendation architecture is designed as a composable rule layer above the content and commerce domains.",
       },
       {
-        title: "Personalized Recommendations",
-        body:
-          "Content and video ranking uses behavioral signals, viewed-content history, engagement scoring, exploration and cold-start handling while reducing repetitive exposure to already-consumed content.",
-      },
-      {
-        title: "Cloudflare R2 Media Architecture",
-        body:
-          "Video storage and delivery moved away from Odoo to Cloudflare R2 with a dedicated CDN domain and direct uploads, while preserving existing API contracts. This reduced backend memory pressure and improved media delivery performance.",
-      },
-      {
-        title: "Notification Platform",
+        title: "Growth & Analytics",
         list: [
-          "Persistent notification inbox and unread counts",
-          "Firebase FCM HTTP v1 push delivery",
-          "Campaigns, queues, scheduled notifications and cron jobs",
-          "Triggers, retries and delivery/open/click tracking",
-          "Device registration and FCM token lifecycle management",
+          "Event tracking",
+          "Package views",
+          "Hotel views",
+          "Video views",
+          "WhatsApp conversion tracking",
         ],
       },
       {
-        title: "Realtime & Deep Links",
-        list: [
-          "Odoo Bus / WebSocket events without continuous polling",
-          "Android App Links and iOS Universal Links",
-          "Direct navigation to hotels, videos, activities, packages and destinations",
-        ],
-      },
-      {
-        title: "Travel Package Management",
-        list: [
-          "Main and alternative hotels",
-          "Rooms and package-specific pricing",
-          "Daily itineraries and included services",
-          "Features, notes, gallery and activities",
-          "Duration and WhatsApp booking",
-          "Full Create / Update / Get / Get All APIs",
-        ],
-      },
-      {
-        title: "API Compatibility & Validation",
+        title: "Supplier Integration Abstraction",
         body:
-          "New fields and application capabilities were added while keeping backward-compatible REST contracts. End-to-end validation covers Dashboard Create → Update → Get and the final mobile-app response to prove data reaches the consumer correctly.",
+          "External inventory is unified behind a supplier integration layer. Hotel and room mapping, availability, pricing and scheduled sync are expressed as a common connector interface, with eBooking as the first concrete adapter and room to plug in future suppliers.",
+      },
+      {
+        title: "Engineering Decisions",
+        list: [
+          "Domains modeled as separate, composable modules rather than one monolithic feature set",
+          "REST API as the only integration point for web and mobile",
+          "Supplier operations abstracted through a connector interface",
+          "Analytics events treated as first-class business signals",
+        ],
       },
     ],
     architecture: [
       {
-        title: "Travel Platform Topology",
+        title: "Platform Topology",
         layers: [
-          ["React Dashboard", "Mobile App"],
-          ["REST API · JWT"],
+          ["Web Frontend", "Mobile App"],
+          ["REST API Layer"],
           ["Odoo 18 Backend"],
-          ["Travel Content", "Packages", "Analytics", "Notifications"],
-          ["Recommendation Engine", "Odoo Bus / WebSocket"],
-          ["Cloudflare R2 CDN", "Firebase FCM"],
+          ["Content", "Commerce", "Analytics"],
+          ["Supplier Integration Layer"],
+          ["eBooking", "Supplier B", "Supplier C (future)"],
         ],
       },
     ],
@@ -264,136 +142,21 @@ export const projects: Project[] = [
       "PostgreSQL",
       "REST API",
       "JWT",
-      "Cloudflare R2",
-      "Firebase FCM HTTP v1",
-      "Odoo Bus / WebSocket",
-      "React",
-      "Flutter / Mobile",
+      "Nginx",
+      "Linux",
+      "React / Mobile clients",
     ],
     takeaways: [
-      "Behavioral analytics become much more valuable when raw events are converted into user journeys and product decisions.",
-      "Large media delivery should be separated from the business backend while keeping API contracts stable.",
-      "Notifications, realtime events and deep links work best as one coordinated engagement architecture rather than isolated features.",
-    ],
-  },
-  {
-    slug: "dr-saif-clinic-suite",
-    number: "03",
-    title: "Dr. Saif Clinic Suite",
-    subtitle: "Clinic Operations · Medical Records · Finance · HR · Purchasing",
-    titleAr: "Dr. Saif Clinic Suite",
-    subtitleAr: "إدارة العيادة · الملف الطبي · المالية · الموارد البشرية · المشتريات",
-    summaryAr: "منصة إدارة مركز طبي وتجميلي تجمع الحجوزات والأطباء والملفات الطبية والفواتير والخزائن والموارد البشرية والموردين والمشتريات والتقارير في Backend مركزي مع REST APIs وJWT/RBAC وRealtime وتكامل WhatsApp.",
-    category: "Healthcare",
-    categories: ["Healthcare", "Business Operations"],
-    role: ["Backend Architecture", "Domain Modeling", "REST API Design", "Security & Realtime"],
-    domain: "Medical & cosmetic clinic operations",
-    platform: "Odoo 18 · REST API · React frontend · WhatsApp · Realtime",
-    cover: "/projects/saif/2.png",
-    gallery: [
-      "/projects/saif/2.png",
-      "/projects/saif/3.png",
-      "/projects/saif/4.png",
-      "/projects/saif/5.png",
-      "/projects/saif/1.png",
-    ],
-    summary:
-      "A centralized clinic operations platform designed to connect the full customer journey — appointments, services, medical records, prescriptions, billing, cashboxes, HR, suppliers and reporting — behind a secure API layer for an independent frontend.",
-    sections: [
-      {
-        title: "Clinic Operations",
-        list: [
-          "Customers and appointments",
-          "Calendar and provider conflict prevention",
-          "Departments, services, doctors and service providers",
-          "Work schedules and operational workflows",
-        ],
-      },
-      {
-        title: "Medical Domain",
-        list: [
-          "Medical records and visits",
-          "Prescriptions and attachments",
-          "Provider-facing clinical workflows",
-          "Controlled access to sensitive medical data",
-        ],
-      },
-      {
-        title: "Finance & Cashboxes",
-        list: [
-          "Invoices and partial/full payments",
-          "Receipt vouchers and account statements",
-          "Cashboxes, expenses and financial reporting",
-          "Traceable customer financial workflows",
-        ],
-      },
-      {
-        title: "HR, Payroll & Employee Operations",
-        list: [
-          "Employees and role-linked access",
-          "Payroll and salary advances",
-          "Operational activation/deactivation without losing history",
-          "Auditability for sensitive staff actions",
-        ],
-      },
-      {
-        title: "Suppliers & Purchasing",
-        list: [
-          "Suppliers and purchase invoices",
-          "Partial, full and advance payments",
-          "Purchase returns and refunds",
-          "Supplier statements and purchasing reports",
-        ],
-      },
-      {
-        title: "Security, Realtime & Integrations",
-        list: [
-          "JWT authentication and role-based access control",
-          "Odoo Bus / WebSocket realtime notifications",
-          "WhatsApp OTP, alerts and reminders",
-          "Audit logging for critical operations",
-        ],
-      },
-      {
-        title: "API-First Delivery",
-        body:
-          "The backend is structured around REST contracts documented through OpenAPI / Apidog so the React frontend can evolve independently while relying on consistent validation, authorization and business-rule enforcement.",
-      },
-    ],
-    architecture: [
-      {
-        title: "Clinic Platform Architecture",
-        layers: [
-          ["React Frontend"],
-          ["REST API · JWT · RBAC"],
-          ["Odoo 18 Backend"],
-          ["Appointments", "Medical", "Finance", "HR", "Purchasing"],
-          ["Realtime / WhatsApp / Audit"],
-          ["PostgreSQL"],
-        ],
-      },
-    ],
-    techStack: [
-      "Python",
-      "Odoo 18",
-      "PostgreSQL",
-      "REST API",
-      "JWT",
-      "RBAC",
-      "Odoo Bus / WebSocket",
-      "WhatsApp Integration",
-      "OpenAPI / Apidog",
-      "React",
-    ],
-    takeaways: [
-      "A clinic platform is strongest when clinical, operational and financial workflows share consistent domain rules without collapsing into one monolith.",
-      "Role-based access and auditability are core architecture for sensitive medical and financial operations.",
-      "API-first boundaries allow a modern frontend to evolve independently from the ERP/business backend.",
+      "Domain-oriented backend structure keeps travel content, commerce, personalization and integrations independently evolvable.",
+      "A supplier abstraction turns inventory partners into pluggable adapters instead of one-off integrations.",
+      "Event-based analytics make WhatsApp conversion visible as part of the product loop.",
     ],
   },
   {
     slug: "braces",
-    number: "04",
+    status: "integrated",
+    labels: ["Real-Time", "SaaS", "Full Stack", "AI & Automation"],
+    number: "02",
     title: "Braces",
     subtitle: "Multi-Tenant Real-Time Collaboration Platform",
     titleAr: "Braces",
@@ -483,7 +246,9 @@ export const projects: Project[] = [
   },
   {
     slug: "hr-platform",
-    number: "05",
+    status: "active",
+    labels: ["Enterprise & ERP", "Mobile & Desktop", "Business Systems"],
+    number: "03",
     title: "Mobile Workforce & Geo-Fenced Attendance",
     subtitle: "HR Platform · Attendance Security · Payroll Flow",
     titleAr: "قوى عاملة متنقلة وحضور Geo-Fenced",
@@ -575,7 +340,9 @@ export const projects: Project[] = [
   },
   {
     slug: "healthcare-saas",
-    number: "06",
+    status: "tested",
+    labels: ["SaaS", "Enterprise & ERP", "Infrastructure"],
+    number: "04",
     title: "Healthcare Multi-Tenant SaaS",
     subtitle: "Multi-Database Clinic Platform · Tenant-Aware API Architecture",
     titleAr: "منصة رعاية صحية Multi-Tenant SaaS",
@@ -688,7 +455,9 @@ export const projects: Project[] = [
   },
   {
     slug: "rayan-pos",
-    number: "07",
+    status: "integrated",
+    labels: ["Business Systems", "Enterprise & ERP"],
+    number: "05",
     title: "Rayan POS",
     subtitle: "Multi-Warehouse Retail & Financial Operations Platform",
     titleAr: "Rayan POS",
@@ -783,7 +552,9 @@ export const projects: Project[] = [
   },
   {
     slug: "driver-platform",
-    number: "08",
+    status: "integrated",
+    labels: ["Business Systems", "Full Stack"],
+    number: "06",
     title: "Dynamic B2B Service Workflow",
     subtitle: "Driver & Financial Operations Platform for Travel Companies",
     titleAr: "سير عمل خدمات B2B ديناميكي",
@@ -869,7 +640,9 @@ export const projects: Project[] = [
   },
   {
     slug: "edn",
-    number: "09",
+    status: "integrated",
+    labels: ["Full Stack", "Business Systems"],
+    number: "07",
     title: "EDN Real Estate Platform",
     subtitle: "Headless Content & Business Platform Integration",
     titleAr: "منصة EDN العقارية",
@@ -936,6 +709,271 @@ export const projects: Project[] = [
       "Contract-first content shapes let frontend and backend release on different clocks.",
       "Automation lives with the domain model, not the presentation layer.",
     ],
+  },
+  {
+    slug: "awaid",
+    number: "08",
+    status: "tested",
+    labels: ["Enterprise & ERP", "Business Systems", "Infrastructure"],
+    title: "Awaid Al-Raqiya",
+    subtitle: "Enterprise Auction & Operations · Odoo 18 Enterprise",
+    titleAr: "عوائد الراقية",
+    subtitleAr: "منصة مزادات وعمليات مؤسسية · Odoo 18 Enterprise",
+    summaryAr:
+      "مركبات تمر عبر مزاد وسحب وساحة وعربون وترسية وفوترة وإفراج عبر عدة شركات. ركّز عملي على حماية ملكية البيانات وحقيقة الدفع المحاسبية وصلاحيات الأدوار عبر انتقالات تشغيلية مترابطة.",
+    category: "Enterprise & ERP",
+    categories: ["Business Operations"],
+    role: ["ERP & Backend Engineering", "API contracts", "Runtime QA"],
+    domain: "Vehicle auctions · Saudi Arabia (remote)",
+    platform: "Odoo 18 Enterprise · Odoo.sh · JWT/REST · Odoo Bus",
+    gallery: [],
+    summary:
+      "Vehicles pass through interconnected auction, towing, yard, deposit, award, invoicing and release workflows across companies. The work focused on preserving data ownership, payment truth and role permissions when many operational transitions depend on each other. Aug–Nov 2026, remote.",
+    sections: [
+      {
+        title: "Challenge",
+        body: "Many operational states depend on each other. A shortcut in one transition — marking an invoice paid, loosening a deposit guard — silently corrupts the others.",
+      },
+      {
+        title: "Diagnosis → decision",
+        list: [
+          "Audited source, method resolution order and runtime behaviour before patching",
+          "account.move payment_state is the accounting source of truth — invoices are never marked paid manually",
+          "Deposits are bidder + auction specific; mislinked deposits are fixed at the data, not by weakening the guard",
+          "Company data ownership and menu visibility treated as separate concerns",
+        ],
+      },
+      {
+        title: "Implementation",
+        list: [
+          "Narrow guards and explicit API contracts",
+          "JWT session rotation and replay protection confirmed",
+          "Deposit-proof approval with real accounting payment and VAT handling",
+          "Notification de-duplication; award invoice visibility and gate-pass safety review",
+        ],
+      },
+      {
+        title: "Validation & what remains",
+        body: "Staging runtime verification covered authentication, the deposit workflow and many guarded operations, using rollback-safe QA and staged patches. Some UI/live regression and accounting routing tasks were still open at individual checkpoints — this is not a claim of full project completion.",
+      },
+    ],
+    architecture: [
+      {
+        title: "Guarded operational flow",
+        layers: [
+          ["Bidder / Staff clients"],
+          ["JWT REST API"],
+          ["Auction", "Towing", "Yard"],
+          ["Deposit guard (bidder + auction)"],
+          ["Award → Invoice (account.move)"],
+          ["Gate pass / Release"],
+        ],
+      },
+    ],
+    techStack: ["Odoo 18 Enterprise", "Python", "PostgreSQL", "Odoo.sh", "JWT", "REST", "Odoo Bus"],
+    takeaways: [
+      "Let the accounting engine own payment truth.",
+      "Never weaken a guard to repair bad data.",
+      "Rollback-safe QA makes staged patches reviewable.",
+    ],
+  },
+  {
+    slug: "suits",
+    number: "09",
+    status: "tested",
+    labels: ["Business Systems", "Enterprise & ERP", "Full Stack", "UI/UX Prototypes"],
+    title: "Suits",
+    subtitle: "Retail & Rental Management · Odoo 18 + React",
+    titleAr: "Suits",
+    subtitleAr: "إدارة البيع والتأجير · Odoo 18 وReact",
+    summaryAr:
+      "نظام بيع وتأجير يتعامل مع حجوزات متزامنة وتسليم عبر الورديات وعكس العمليات المالية ومنع انتحال الموظف أو الخزينة من الواجهة. لقطات الواجهة من نموذج تجريبي ببيانات افتراضية ومنفصلة عن العمل الخلفي الموثّق.",
+    category: "Business Systems",
+    categories: ["Business Operations"],
+    role: ["Backend Engineering", "API security", "Frontend integration"],
+    domain: "Retail & rentals",
+    platform: "Odoo 18 · Python · PostgreSQL · REST/JWT · React",
+    cover: "/projects/suits/home.webp",
+    gallery: [],
+    summary:
+      "A retail and rental system dealing with concurrent reservations, handovers across shifts, financial reversals and frontend spoofing of employee or cashbox. The UI screens below come from an interactive prototype with sample data and are kept separate from the verified backend work.",
+    sections: [
+      {
+        title: "Challenge",
+        list: [
+          "Overlapping rentals and delivery timing",
+          "Handovers across shifts by different staff",
+          "Financial reversals with correct balances",
+          "Frontend could claim any employee or cashbox",
+        ],
+      },
+      {
+        title: "Decisions",
+        list: [
+          "The authenticated JWT actor and cashier ownership are enforced server-side",
+          "Sales attribution is separated from actor authority",
+          "Cross-shift deliver/receive is allowed while tracking the real actor",
+          "Local inputs interpreted as Asia/Baghdad before UTC storage",
+          "Reversal balances computed from original and reversing moves",
+        ],
+      },
+      {
+        title: "Validation",
+        body: "Timezone conversion, physical current-rental selection and other runtime checks were recorded. Prototype screens are UI evidence only.",
+      },
+    ],
+    architecture: [
+      {
+        title: "Actor-safe POS & rentals",
+        layers: [["React POS / back office"], ["JWT REST API"], ["Actor + cashbox ownership check"], ["Rentals", "Sales", "Cashboxes"], ["Accounting moves & reversals"]],
+      },
+    ],
+    techStack: ["Odoo 18", "Python", "PostgreSQL", "REST", "JWT", "React"],
+    takeaways: [
+      "Authority comes from the token, never from a form field.",
+      "Store UTC, but interpret input in the business's timezone.",
+    ],
+  },
+  {
+    slug: "yar",
+    number: "10",
+    status: "prototype",
+    labels: ["UI/UX Prototypes", "Full Stack", "Business Systems"],
+    title: "YAR",
+    subtitle: "Travel Booking Platform · Frontend Prototype, Planned Backend",
+    titleAr: "YAR",
+    subtitleAr: "منصة حجوزات سفر · نموذج واجهة مع Backend مخطط",
+    summaryAr:
+      "واجهة حجوزات سفر للفنادق والسيارات والجولات وأرصدة الموردين والتسعير، مع فصل واضح بين دور المدير ودور موظف الحجز. تعمل حاليًا ببيانات محلية تجريبية؛ الـ Backend والتكاملات قيد التخطيط والتحقق.",
+    category: "UI/UX Prototypes",
+    categories: ["Travel"],
+    role: ["Product UI", "Workflow design", "Backend planning"],
+    domain: "Travel booking",
+    platform: "React / TanStack · planned Odoo 18 / PostgreSQL / REST / JWT",
+    cover: "/projects/yar/admin-dashboard.webp",
+    gallery: [],
+    summary:
+      "A travel booking interface for hotels, cars, tours, packages, supplier balances and pricing, with distinct Admin and Booking Employee journeys. Pricing must keep IQD customer prices and USD supplier costs consistent through exchange-rate snapshots. It currently runs on local mock data; backend, supplier and payment integrations still need implementation and verification.",
+    sections: [
+      { title: "Challenge", body: "Currency consistency and explicit payment and issuance controls across customer and supplier sides." },
+      { title: "Role journeys", list: ["Admin: dashboard, providers, pricing, CMS, staff, reports", "Booking Employee: own bookings, inbox and supplier credit only"] },
+      { title: "Status", body: "Frontend demo with local storage. No live supplier or payment gateway is claimed; role separation shown here is UI evidence, not validated production RBAC." },
+    ],
+    architecture: [
+      { title: "Planned architecture", layers: [["Admin UI", "Booking Employee UI"], ["REST / JWT (planned)"], ["Odoo 18 domain (planned)"], ["Supplier adapter (PartoCRS direction)"], ["Exchange-rate snapshots"]] },
+    ],
+    techStack: ["React", "TanStack", "TypeScript", "Odoo 18 (planned)", "PostgreSQL (planned)"],
+    takeaways: ["Snapshot exchange rates at booking time, never recompute history."],
+  },
+  {
+    slug: "aman",
+    number: "11",
+    status: "prototype",
+    labels: ["UI/UX Prototypes", "Enterprise & ERP", "Business Systems"],
+    title: "Aman",
+    subtitle: "Food Manufacturing & Multi-Branch Operations · Interactive Demo",
+    titleAr: "أمان",
+    subtitleAr: "تصنيع غذائي وعمليات متعددة الفروع · عرض تفاعلي",
+    summaryAr:
+      "واجهة أعمال عربية متكاملة لأوامر الإنتاج ومراقبة الجودة وتحويلات المخزون والمشتريات والفروع ونقاط البيع والمالية والخزينة والموارد البشرية والموافقات، مع تنقل حسب الدور وتجربة RTL متسقة. نموذج تفاعلي وليس ERP إنتاجيًا.",
+    category: "UI/UX Prototypes",
+    categories: ["Business Operations"],
+    role: ["Product UI", "Workflow design", "RTL UX"],
+    domain: "Food manufacturing & retail",
+    platform: "React · local demo accounts · Arabic RTL",
+    cover: "/projects/aman/home.webp",
+    gallery: [],
+    summary:
+      "An integrated Arabic business interface covering production orders, quality control, inventory transfers, purchases, branch operations, retail POS, sales, finance, treasury, HR and approvals. The challenge was presenting connected manufacturing and business workflows with role-aware navigation and a consistent RTL experience. It is an interactive demo with client-side workflows — not evidence of a production ERP backend or real accounting enforcement.",
+    sections: [
+      { title: "Connected modules", list: ["Production orders → quality → inventory", "Branch transfers and purchasing", "Retail POS and sales", "Finance, treasury and approvals"] },
+      { title: "Status", body: "Local demo accounts and client-side state. Figures on screen are sample data." },
+    ],
+    architecture: [{ title: "Module map", layers: [["Role-aware navigation"], ["Production", "Quality", "Inventory"], ["Branches", "POS", "Sales"], ["Finance", "Treasury", "HR"]] }],
+    techStack: ["React", "TypeScript", "RTL"],
+    takeaways: ["Role-aware navigation keeps a wide ERP surface usable."],
+  },
+  {
+    slug: "dr-saif",
+    number: "12",
+    status: "prototype",
+    labels: ["UI/UX Prototypes", "Business Systems"],
+    title: "Dr. Saif Clinic Suite",
+    subtitle: "Clinic Management · Frontend Prototype",
+    titleAr: "منظومة عيادة د. سيف",
+    subtitleAr: "إدارة عيادة · نموذج واجهة",
+    summaryAr:
+      "نموذج واجهة لإدارة عيادة يشمل العملاء والملف الطبي والحجوزات والمالية والموارد البشرية ومشتريات ومرتجعات الموردين والسندات، مع RTL ووضعين فاتح وداكن. واجهة فقط بلا Backend أو قاعدة بيانات إنتاجية.",
+    category: "UI/UX Prototypes",
+    categories: ["Healthcare"],
+    role: ["Product UI", "Cross-module workflow", "Arabic UX"],
+    domain: "Healthcare clinic",
+    platform: "React · local mock/shared state · RTL · light/dark",
+    cover: "/projects/dr-saif/home.webp",
+    gallery: [],
+    summary:
+      "A clinic management prototype covering clients, medical file, bookings, finance, HR, supplier purchases, returns and vouchers. The challenge was cohesive cross-module workflows and a natural Arabic UX. Frontend-only — no production backend or database. The WhatsApp screen is a mock.",
+    sections: [
+      { title: "Workflows", list: ["Appointments and calendar", "Doctor portal", "Finance, cashboxes, receipts, vouchers", "Suppliers, purchases and returns", "Payroll and reports"] },
+      { title: "Status", body: "Frontend prototype with shared local state. Not conflated with Wajan or Aredo." },
+    ],
+    architecture: [{ title: "Shared-state prototype", layers: [["Reception", "Doctor portal"], ["Shared client state"], ["Finance", "Procurement", "HR"]] }],
+    techStack: ["React", "TypeScript", "RTL"],
+    takeaways: ["Prototype the cross-module journey before building the backend."],
+  },
+  {
+    slug: "aredo",
+    number: "13",
+    status: "prototype",
+    labels: ["UI/UX Prototypes", "Business Systems"],
+    title: "Aredo Medical",
+    subtitle: "Patient, Reception & Operations · Arabic RTL Web App",
+    titleAr: "أريدو الطبي",
+    subtitleAr: "المرضى والاستقبال والتشغيل · تطبيق ويب عربي",
+    summaryAr:
+      "تطبيق ويب عربي لتدفقات المرضى والاستقبال والمواعيد والمخزون والمالية والموردين والموارد البشرية ولوحات المتابعة. تكامل الـ Backend الفعلي ما زال بحاجة للتحقق؛ اللقطات من عرض محلي.",
+    category: "UI/UX Prototypes",
+    categories: ["Healthcare"],
+    role: ["Product UI", "Workflow design"],
+    domain: "Medical operations",
+    platform: "Arabic RTL web app · backend integration to be verified",
+    cover: "/projects/aredo/dashboard.webp",
+    gallery: [],
+    summary:
+      "An Arabic RTL web application for patient and reception workflows, appointments, inventory, finance, suppliers, HR and dashboards. Actual backend integration is still to be verified; screens come from a local demo.",
+    sections: [
+      { title: "Coverage", list: ["Reception and patients", "Appointments and calendar", "Services and providers", "Inventory, invoices, cashboxes", "Suppliers and salaries"] },
+    ],
+    architecture: [{ title: "Operational surface", layers: [["Reception"], ["Patients", "Appointments"], ["Billing", "Inventory", "HR"]] }],
+    techStack: ["React", "TypeScript", "RTL"],
+    takeaways: ["Reception flow drives the information architecture."],
+  },
+  {
+    slug: "samawa",
+    number: "14",
+    status: "prototype",
+    labels: ["UI/UX Prototypes", "AI & Automation", "SaaS"],
+    title: "SamaWA",
+    subtitle: "Messaging Platform · Product Website & Frontend Demo",
+    titleAr: "SamaWA",
+    subtitleAr: "منصة مراسلة · موقع المنتج وعرض الواجهة",
+    summaryAr:
+      "واجهة منتج مراسلة لإدارة الجلسات والرسائل والقوالب وجهات الاتصال والحملات والإشعارات والـ Webhooks والتحليلات. عرض واجهة محلي منفصل عن عمل أتمتة واتساب الإنتاجي الموثّق؛ الأرقام المعروضة تسويقية/تجريبية.",
+    category: "UI/UX Prototypes",
+    categories: ["SaaS"],
+    role: ["Product UI", "Operator experience"],
+    domain: "Business messaging",
+    platform: "React · local sample state",
+    cover: "/projects/samawa/site-home.webp",
+    gallery: [],
+    summary:
+      "A messaging product UI for managing sessions, messages, templates, contacts, campaigns, notifications, webhooks and analytics. It is a local frontend demonstration, separate from the documented WhatsApp automation engine work. Statistics shown on the website are sample marketing figures, not verified results.",
+    sections: [
+      { title: "Status", body: "Interactive local demo. It does not send real messages. Dashboard captures are pending clean re-capture." },
+    ],
+    architecture: [{ title: "Operator UI", layers: [["Sessions", "Messages"], ["Templates", "Campaigns", "Contacts"], ["Webhooks", "Analytics"]] }],
+    techStack: ["React", "TypeScript"],
+    takeaways: ["Design for the operator handling many sessions at once."],
   },
 ];
 

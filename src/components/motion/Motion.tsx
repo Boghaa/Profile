@@ -1,4 +1,5 @@
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import type { ComponentProps, ReactNode } from "react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Nav } from "./Nav";
 import { Footer } from "./Footer";
 import { ContactCTA } from "./ContactCTA";
+import { MGGuide } from "./MGGuide";
 
 export function SiteLayout({ children, hideContact }: { children: ReactNode; hideContact?: boolean }) {
   return (
@@ -10,6 +11,7 @@ export function SiteLayout({ children, hideContact }: { children: ReactNode; hid
       <main className="flex-1">{children}</main>
       {!hideContact && <ContactCTA />}
       <Footer />
+      <MGGuide />
     </div>
   );
 }

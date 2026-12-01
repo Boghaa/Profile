@@ -3,21 +3,26 @@ import { useEffect, useState } from "react";
 import { nav } from "@/data/navigation";
 import { useI18n } from "@/i18n/I18nProvider";
 import { LangToggle, ThemeToggle } from "./LangThemeToggle";
+import { MGMark } from "./MGLogo";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
   const { location } = useRouterState();
-  const { t } = useI18n();
-  useEffect(() => setOpen(false), [location.pathname]);
+  const { t, lang } = useI18n();
+  const cvLabel = lang === "ar" ? "السيرة الذاتية" : "Download CV";
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname]);
 
   return (
     <header className="sticky top-0 z-50 border-b rule bg-[color:var(--paper)]/85 backdrop-blur transition-colors">
       <div className="container-x flex h-16 items-center justify-between">
-        <Link to="/" className="flex items-baseline gap-2">
+        <Link to="/" className="flex items-center gap-2.5" aria-label="Mostafa Ghazalah — Home">
+          <MGMark size={30} />
           <span className="text-[15px] font-semibold tracking-tight text-foreground">
             Mostafa Ghazalah
           </span>
-          <span className="label-mono hidden sm:inline">{t.nav.role}</span>
+          <span className="label-mono hidden lg:inline">{t.nav.role}</span>
         </Link>
         <nav className="hidden md:flex items-center gap-7">
           {nav.map((n) => (
@@ -30,6 +35,9 @@ export function Nav() {
               {t.nav[n.key]}
             </Link>
           ))}
+          <a href="/Mostafa_Ghazalah_CV.pdf" download="Mostafa_Ghazalah_CV.pdf" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+            {cvLabel}
+          </a>
           <a
             href="#contact"
             className="text-sm rounded-full border border-foreground/20 px-3 py-1.5 hover:border-foreground transition-colors"
@@ -62,6 +70,9 @@ export function Nav() {
                 {t.nav[n.key]}
               </Link>
             ))}
+            <a href="/Mostafa_Ghazalah_CV.pdf" download="Mostafa_Ghazalah_CV.pdf" className="text-base text-foreground py-1">
+              {cvLabel}
+            </a>
             <a href="#contact" className="text-base text-foreground py-1">
               {t.nav.contact}
             </a>

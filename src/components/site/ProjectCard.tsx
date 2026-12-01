@@ -1,14 +1,18 @@
 import { Link } from "@tanstack/react-router";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import type { Project } from "@/data/projects";
 import { useI18n } from "@/i18n/I18nProvider";
+import { galleries } from "@/data/galleries";
+import { statusText, labelText } from "@/data/labels";
 
 export function ProjectCard({ p }: { p: Project }) {
   const { lang, t } = useI18n();
   const reduce = useReducedMotion();
   const title = (lang === "ar" && p.titleAr) || p.title;
   const subtitle = (lang === "ar" && p.subtitleAr) || p.subtitle;
-  const category = t.work.categories[p.category] ?? p.category;
+  const category = p.labels[0] ? labelText[p.labels[0]][lang] : p.category;
+  const screens = (galleries[p.slug] ?? []).reduce((n, g) => n + g.items.length, 0) + p.gallery.length;
   const arrow = lang === "ar" ? "←" : "→";
   return (
     <motion.div
@@ -32,7 +36,7 @@ export function ProjectCard({ p }: { p: Project }) {
           />
         ) : (
           <div className="p-8 w-full h-full flex flex-col justify-between">
-            <div className="label-mono">Architecture-led</div>
+            <div className="label-mono">{lang === "ar" ? "مبني على المعمارية" : "Architecture-led"}</div>
             <div className="font-mono text-xs text-muted-foreground leading-relaxed">
               {p.architecture[0]?.layers
                 .map((r) => r.join(" · "))
@@ -49,6 +53,16 @@ export function ProjectCard({ p }: { p: Project }) {
           </div>
           <div className="mt-2 text-lg md:text-xl font-semibold tracking-tight">{title}</div>
           <div className="mt-1 text-sm text-muted-foreground">{subtitle}</div>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="text-[11px] rounded-full bg-[color:var(--cobalt)]/10 text-[color:var(--cobalt)] px-2 py-0.5">
+              {statusText[p.status][lang]}
+            </span>
+            {screens > 0 && (
+              <span className="text-[11px] font-mono text-muted-foreground">
+                {screens} {lang === "ar" ? "شاشة" : "screens"}
+              </span>
+            )}
+          </div>
           <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground group-hover:text-foreground transition-colors">
             <span>{t.caseStudy.caseLabel}</span>
             <span className="transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">{arrow}</span>

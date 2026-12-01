@@ -3,7 +3,8 @@ import { useState } from "react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { SectionHeader } from "@/components/site/SectionHeader";
 import { ProjectCard } from "@/components/site/ProjectCard";
-import { projects, additionalSystems } from "@/data/projects";
+import { projects, additionalSystems, workLabels, type WorkLabel } from "@/data/projects";
+import { labelText } from "@/data/labels";
 import { useI18n } from "@/i18n/I18nProvider";
 import { StaggerContainer, StaggerItem } from "@/components/motion/Motion";
 
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/work/")({
       {
         name: "description",
         content:
-          "Production systems across auctions, SaaS, real-time collaboration, tourism, healthcare, HR, logistics, retail, CRM, booking and financial operations.",
+          "Production systems across SaaS, real-time collaboration, tourism, healthcare, HR, logistics, retail, CRM, booking and financial operations.",
       },
       { property: "og:title", content: "Work — Mostafa Ghazalah" },
       {
@@ -27,13 +28,13 @@ export const Route = createFileRoute("/work/")({
   component: WorkPage,
 });
 
-const categories = ["All", "SaaS", "Real-Time", "Business Operations", "Healthcare", "Travel"] as const;
-type Cat = (typeof categories)[number];
+const categories = ["All", ...workLabels.filter((l) => projects.some((p) => p.labels.includes(l)))] as const;
+type Cat = WorkLabel | "All";
 
 function WorkPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [cat, setCat] = useState<Cat>("All");
-  const filtered = cat === "All" ? projects : projects.filter((p) => p.categories.includes(cat));
+  const filtered = cat === "All" ? projects : projects.filter((p) => p.labels.includes(cat));
 
   return (
     <SiteLayout>
@@ -55,13 +56,14 @@ function WorkPage() {
               <button
                 key={c}
                 onClick={() => setCat(c)}
+                aria-pressed={cat === c}
                 className={`text-xs rounded-full border px-3 py-1.5 transition ${
                   cat === c
                     ? "bg-foreground text-background border-foreground"
                     : "rule text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {t.work.categories[c] ?? c}
+                {labelText[c][lang]}
               </button>
             ))}
           </div>

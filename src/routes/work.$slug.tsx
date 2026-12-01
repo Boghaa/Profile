@@ -2,6 +2,9 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { ArchitectureDiagram } from "@/components/site/ArchitectureDiagram";
 import { ScreenshotFrame } from "@/components/site/ScreenshotFrame";
+import { Gallery } from "@/components/site/Gallery";
+import { galleries, type GalleryGroup } from "@/data/galleries";
+import { statusText, labelText } from "@/data/labels";
 import { projects, type Project } from "@/data/projects";
 import { useI18n } from "@/i18n/I18nProvider";
 import { StaggerContainer, StaggerItem, FadeUp } from "@/components/motion/Motion";
@@ -45,7 +48,9 @@ export const Route = createFileRoute("/work/$slug")({
       <div className="container-x py-32 text-center">
         <div className="label-mono">Error</div>
         <h1 className="mt-3 text-2xl font-semibold tracking-tight">This case study didn't load.</h1>
-        <p className="mt-2 text-muted-foreground text-sm">{error.message}</p>
+        <p className="mt-2 text-muted-foreground text-sm">
+          {error instanceof Error ? error.message : String(error)}
+        </p>
         <button
           onClick={reset}
           className="mt-6 inline-flex rounded-full border border-foreground/25 px-4 py-2 text-sm hover:border-foreground"
@@ -68,7 +73,22 @@ function CaseStudy() {
   const summary = (lang === "ar" && p.summaryAr) || p.summary;
   const nextTitle = (lang === "ar" && next.titleAr) || next.title;
   const nextSubtitle = (lang === "ar" && next.subtitleAr) || next.subtitle;
-  const category = t.work.categories[p.category] ?? p.category;
+  const category = p.labels[0] ? labelText[p.labels[0]][lang] : p.category;
+  const groups: GalleryGroup[] = [
+    ...(galleries[p.slug] ?? []),
+    ...(p.gallery.length
+      ? [
+          {
+            id: "earlier",
+            label: "Earlier captures",
+            labelAr: "لقطات سابقة",
+            frame: "desktop" as const,
+            items: p.gallery.map((src, i) => ({ src, caption: `Screen ${i + 1}`, captionAr: `شاشة ${i + 1}`, w: 1660, h: 880 })),
+          },
+        ]
+      : []),
+  ];
+  const isDemo = p.status === "prototype";
   const arrow = lang === "ar" ? "←" : "→";
 
   return (
@@ -81,6 +101,10 @@ function CaseStudy() {
             <span>{t.caseStudy.caseLabel} {p.number}</span>
             <span>·</span>
             <span>{category}</span>
+          </div>
+          <div className="mt-4 inline-flex items-center gap-2 rounded-full border rule px-3 py-1 text-xs">
+            <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--cobalt)]" />
+            {statusText[p.status][lang]}
           </div>
           <FadeUp>
             <h1 className="mt-6 text-4xl md:text-6xl font-semibold tracking-tight leading-[1.02]">
@@ -113,7 +137,7 @@ function CaseStudy() {
       <section className="container-x py-16 grid gap-12 md:grid-cols-12 items-start">
         <div className="md:col-span-7">
           {p.cover ? (
-            <ScreenshotFrame src={p.cover} alt={`${title} — screenshot`} priority />
+            <ScreenshotFrame src={p.cover} alt={`${title} — ${lang === "ar" ? "لقطة شاشة" : "screenshot"}`} priority />
           ) : (
             <ArchitectureDiagram diagram={p.architecture[0]} />
           )}
@@ -163,21 +187,30 @@ function CaseStudy() {
       </section>
 
       {/* GALLERY */}
-      {p.gallery.length > 0 && (
-        <section className="container-x py-16">
+      {groups.length > 0 ? (
+        <section id="screens" className="container-x py-16 scroll-mt-20">
           <div className="label-mono">{t.caseStudy.screenshots}</div>
           <h2 className="mt-3 text-3xl md:text-4xl font-semibold tracking-tight max-w-3xl">
             {t.caseStudy.screenshotsTitle}
           </h2>
-          <div className="mt-10 grid gap-8 md:grid-cols-2">
-            {p.gallery.map((src, i) => (
-              <ScreenshotFrame
-                key={src}
-                src={src}
-                alt={`${title} — ${i + 1}`}
-              />
-            ))}
+          {isDemo && (
+            <p className="mt-3 text-sm text-muted-foreground max-w-2xl">
+              {lang === "ar"
+                ? "لقطات من عرض تفاعلي ببيانات تجريبية — الأرقام والأسماء ليست نتائج أعمال حقيقية."
+                : "Captured from an interactive demo with sample data — names and figures are not real business results."}
+            </p>
+          )}
+          <div className="mt-8">
+            <Gallery groups={groups} title={title} />
           </div>
+        </section>
+      ) : (
+        <section id="screens" className="container-x py-10">
+          <p className="label-mono">
+            {lang === "ar"
+              ? "لا توجد لقطات معتمدة للنشر بعد — المعمارية أعلاه تمثل الدليل الحالي."
+              : "No publication-cleared screenshots yet — the architecture above is the current evidence."}
+          </p>
         </section>
       )}
 

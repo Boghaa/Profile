@@ -2,6 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Hero } from "@/components/site/Hero";
 import { ProofStrip } from "@/components/site/ProofStrip";
+import { ProjectSpotlight } from "@/components/site/ProjectSpotlight";
+import { ClientDemo } from "@/components/site/ClientDemo";
+import { StackShowcase } from "@/components/site/StackShowcase";
 import { SectionHeader } from "@/components/site/SectionHeader";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { ProcessFlow } from "@/components/site/ProcessFlow";
@@ -10,19 +13,34 @@ import { projects, additionalSystems } from "@/data/projects";
 import { capabilities, capabilityGroups } from "@/data/capabilities";
 import { experience } from "@/data/experience";
 import { useI18n } from "@/i18n/I18nProvider";
+import { FAQ } from "@/components/site/FAQ";
+import { SoftSkillsRnD, Consulting } from "@/components/site/HumanSections";
 import { StaggerContainer, StaggerItem, FadeUp } from "@/components/motion/Motion";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Mostafa Ghazalah — Senior Full-Stack Software Engineer & Software Consultant" },
+      { name: "description", content: "I turn complex ideas into intelligent, connected digital systems: full-stack platforms, AI workflows, real-time apps and enterprise systems." },
+      { property: "og:title", content: "Mostafa Ghazalah — Full-Stack Engineer & Consultant" },
+      { property: "og:description", content: "Full-stack platforms, AI-powered workflows, real-time applications and reliable software systems." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
 function Index() {
   const { t } = useI18n();
-  const featured = projects.slice(0, 4);
+  const featured = ["sama", "braces", "awaid", "suits", "hr-platform", "yar"].flatMap((s) => projects.filter((p) => p.slug === s));
   return (
     <SiteLayout>
       <Hero />
+      <ProjectSpotlight />
       <ProofStrip />
+      <ClientDemo />
+      <StackShowcase />
 
       {/* WHAT I BUILD */}
       <section className="container-x py-24 md:py-32">
@@ -156,7 +174,7 @@ function Index() {
       </section>
 
       {/* ENGINEERING EXPERIENCE */}
-      <section className="container-x py-24 md:py-32">
+      <section id="experience" className="container-x py-24 md:py-32 scroll-mt-20">
         <SectionHeader
           eyebrow={t.home.expEyebrow}
           title={t.home.expTitle}
@@ -208,6 +226,10 @@ function Index() {
           </FadeUp>
         </div>
       </section>
+
+      <Consulting />
+      <FAQ />
+      <SoftSkillsRnD />
 
       {/* ABOUT PREVIEW */}
       <section className="container-x py-24 md:py-32 grid gap-10 md:grid-cols-12 items-center">
